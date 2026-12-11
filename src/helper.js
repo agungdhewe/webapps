@@ -23,6 +23,7 @@ export async function importApiModule(modulename, options = {}) {
 
 	const cached = context.isApiCached()
 	const apiDir = options.apiDir || path.join('.', 'apis')
+	//TODO: Validasi modulename dan pastikan path.resolve(apiPath) tetap berada di dalam path.resolve(apiDir) untuk mencegah Path Traversal
 	const apiPath = path.join(apiDir, `${modulename}.api.js`)
 
 	if (cached) {

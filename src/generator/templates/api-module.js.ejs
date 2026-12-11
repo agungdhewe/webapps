@@ -204,8 +204,8 @@ async function <%= moduleName %>_upload(self, data, files, detilName, id, fn_upl
  */
 async function <%= moduleName %>_headerList(self, body) {
 	const tablename = headerTableName
-	const searchMap = {
-		searchtext: `apps_id = \${searchtext} OR apps_name ILIKE '%' || \${searchtext} || '%'`,
+	const searchMap = {<% headerSearchMap.forEach(searchmap => { %>
+		<%= searchmap.name %>: `<%- searchmap.data %>`,<% }) %>
 	};
 
 	try {

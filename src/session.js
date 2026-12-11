@@ -5,6 +5,12 @@ import createFileStore from 'session-file-store'
 import context from './context.js'
 import * as path from 'node:path';
 
+let activeRedisClient = null
+
+export function getRedisClient() {
+	return activeRedisClient
+}
+
 export async function createSession(options) {
 
 	const redisUrl = options.redisUrl //|| 'redis://localhost:6379'
@@ -24,6 +30,7 @@ export async function createSession(options) {
 			url: redisUrl
 		});
 		await redisClient.connect(); 
+		activeRedisClient = redisClient;
 		console.log('connected to redis server.')
 
 		const redisStore = new RedisStore({

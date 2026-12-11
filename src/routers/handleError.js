@@ -24,6 +24,7 @@ export async function handleError(err, req, res) {
 
 	if (req.method == 'POST') {
 		// kalau post (api), kirimkan berupa json
+		//TODO: Sanitasi err.message pada mode production agar tidak membocorkan detail internal/path server (Information Disclosure)
 		response.message = "API: " + err.message
 		res.status(status).json(response.message)
 
@@ -32,6 +33,7 @@ export async function handleError(err, req, res) {
 		const variables = {
 			...response,
 			...{
+				//TODO: Sanitasi err.message pada mode production agar tidak membocorkan detail internal/stack trace ke client
 				message: err.message
 			}
 		}
