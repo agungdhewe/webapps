@@ -19,6 +19,7 @@ export async function modulePage(req, res) {
 
 	const fgta5jsDebugMode = req.app.locals.appConfig.fgta5jsDebugMode
 	const fgta5jsVersion = req.app.locals.appConfig.fgta5jsVersion
+	const fgta5jsIntegrity = req.app.locals.appConfig.fgta5jsIntegrity
 	const appDebugMode = req.app.locals.appConfig.appDebugMode
 
 	const moduleDir = path.join(__rootDir, 'public', 'modules', moduleName)

@@ -70,6 +70,7 @@ export function createDefaultEjsVariable(req) {
 	const libProduction = path.join(context.getWebappsDirectory(), 'templates', '_lib_production.ejs')
 	const fgta5jsDebugMode = req.app.locals.appConfig.fgta5jsDebugMode
 	const fgta5jsVersion = req.app.locals.appConfig.fgta5jsVersion
+	const fgta5jsIntegrity = req.app.locals.appConfig.fgta5jsIntegrity
 	const appDebugMode = req.app.locals.appConfig.appDebugMode
 
 	const variables = {
@@ -79,6 +80,7 @@ export function createDefaultEjsVariable(req) {
 		libProduction,
 		fgta5jsDebugMode,
 		fgta5jsVersion,
+		fgta5jsIntegrity,
 		appDebugMode
 	}
 

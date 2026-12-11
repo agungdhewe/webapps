@@ -106,80 +106,13 @@
 		</div>
 	</body>
 
-	<script>
-		// // prevent back button
-		// history.pushState(null, null, window.location.pathname);
-		// window.addEventListener('popstate', function(ev) {
-		// 	history.pushState(null, null, window.location.pathname);
-		// }, false);	
-		// Menggabungkan pathname (jalur) dengan search (query string)
-		const urlLengkap = window.location.pathname + window.location.search;
-		history.pushState(null, null, urlLengkap);
-		window.addEventListener('popstate', function(ev) {
-			history.pushState(null, null, urlLengkap);
-		}, false);
-
-	</script>
-
-	<script type="module">
-
-		function removeLoadingIndicator() {
-			const mainapp = document.getElementById('mainapp')
-			const pagemask = document.getElementById('loadingindicator')
-			mainapp.classList.remove('hidden')
-			setTimeout(()=>{
-				pagemask.style.opacity = 0
-				pagemask.style.visibility = 'hidden'
-				setTimeout(()=>{
-					pagemask.parentNode.removeChild(pagemask)
-				}, 500)
-			}, 50)
-		}
-
-		async function preRender() {
-			// loading  prerender mjs...  <% if (mjsPrerenderExists) { %> 
-			const Prerenderer = await import('./public/modules/<%= `${moduleName}/${moduleName}-prerender.mjs` %>')
-			await Prerenderer.prerender()
-			// <% } else { %>
-			// prerender does not exist
-			// if you need to prerender page before processing,
-			// you can create file <%= `${moduleName}-prerender.mjs` %>
-			// and export function prerender()
-			// <% } %>
-		}
-
-		async function Start() {
-			// loading mjs...  <% if (!mjsExists) { %> 
-			// Module belum didefinisikan
-			console.warn("empty module: './public/modules/<%= `${moduleName}/${mjsFileName}` %>' not found!")
-			removeLoadingIndicator()
-			return
-			// <% } %>
-
-			window.addEventListener("load", async (event) => {
-				try {
-					await preRender()
-
-					const Application = await import('./public/modules/<%= `${moduleName}/${mjsFileName}` %>'	)
-					const $app = new Application.default();
-					await $app.main();
-
-					// window.onbeforeunload = function() { return "Your work will be lost."; };
-				} catch (err) {
-					console.error(err)
-					const mainapp = document.getElementById('mainapp')
-					if (err.status==401) {
-						mainapp.innerHTML = '<div><h1 style="color:red">Need Authentication Access</h1><div>' + err.message + '</div></div>'
-					} else {
-						mainapp.innerHTML = '<div><h1 style="color:red">Module Error</h1><div>' + err.message + '</div></div>'
-					}
-				} finally {
-					removeLoadingIndicator()
-				}
-			});
-		}
-
-		Start()
-
-	</script>		
+	<script
+		id="module-start-script"
+		type="module"
+		src="public/lib/fgta5app/module-start.mjs"
+		data-module-name="<%= moduleName %>"
+		data-mjs-file="<%= mjsFileName %>"
+		data-mjs-exists="<%= mjsExists %>"
+		data-prerender-exists="<%= mjsPrerenderExists %>"
+	></script>
 </html>

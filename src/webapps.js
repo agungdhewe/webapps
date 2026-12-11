@@ -5,6 +5,7 @@ import { createBasicRouter, uploader } from './router.js'
 import { handleModuleNotfound } from './routers/handleModuleNotfound.js'
 import { fileURLToPath } from 'node:url';
 import cors from 'cors';
+import helmet from 'helmet';
 import favicon from 'serve-favicon';
 import * as path from 'node:path';
 import * as helper from './helper.js'
@@ -194,6 +195,7 @@ async function main(self, options) {
 
 
 	// setup middleware
+	app.use(helmet());
 	app.use(favicon(path.join(__rootDirectory, 'public', 'favicon.ico')));
 	app.use(ExpressServer.json());
 	app.use(ExpressServer.urlencoded({ extended: true }));
